@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharadha Stores | Homemade Sweets & Savories since 1974</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FDF6EC;
+  --cream2:#F5EDD8;
+  --turmeric:#E8A020;
+  --turmeric-d:#C07810;
+  --rust:#B94A24;
+  --rust-d:#8B3218;
+  --green:#2D6A4F;
+  --green-l:#E8F4EE;
+  --text:#1A1208;
+  --text2:#5C4A2A;
+  --text3:#9B7E56;
+  --border:#E8D8BC;
+  --white:#FFFFFF;
+  --tag-bg:#F7EDD6;
+}
+body{font-family:'DM Sans',sans-serif;background:#F0E8D6;color:var(--text);overflow-x:hidden}
+
+/* ─── NAV ─── */
+nav{background:var(--text);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-icon{width:36px;height:36px;background:var(--turmeric);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-logo-icon svg{width:20px;height:20px;fill:var(--text)}
+.nav-brand{font-family:'Playfair Display',serif;color:#FDF6EC;font-size:16px;letter-spacing:0.3px}
+.nav-brand span{color:var(--turmeric);font-style:italic}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{color:#C8B898;font-size:13px;font-weight:400;letter-spacing:0.8px;text-transform:uppercase;text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--turmeric)}
+.nav-links a.active{color:var(--white)}
+.nav-actions{display:flex;align-items:center;gap:16px}
+.nav-search{background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.15);border-radius:20px;padding:7px 14px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.nav-search span{color:#9B8A72;font-size:13px}
+.nav-search svg{width:14px;height:14px;stroke:#9B8A72;fill:none}
+.nav-btn{background:var(--turmeric);color:var(--text);padding:8px 18px;border-radius:20px;font-size:13px;font-weight:500;border:none;cursor:pointer;display:flex;align-items:center;gap:6px}
+.nav-btn svg{width:14px;height:14px;stroke:var(--text);fill:none;stroke-width:2}
+.cart-badge{background:var(--rust);color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:600;margin-left:-4px;margin-top:-8px}
+
+/* ─── HERO ─── */
+.hero{background:var(--text);padding:64px 32px 0;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;overflow:hidden;min-height:480px}
+.hero-left{padding-bottom:64px}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(232,160,32,0.15);border:0.5px solid rgba(232,160,32,0.4);border-radius:20px;padding:5px 12px;margin-bottom:20px}
+.hero-tag span{color:var(--turmeric);font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.hero-tag-dot{width:6px;height:6px;background:var(--turmeric);border-radius:50%}
+h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.1;color:var(--white);margin-bottom:16px;font-weight:400}
+h1 em{color:var(--turmeric);font-style:italic}
+.hero-sub{color:#9B8A72;font-size:15px;line-height:1.7;margin-bottom:32px;max-width:380px}
+.hero-ctas{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--turmeric);color:var(--text);padding:13px 28px;border-radius:4px;font-size:14px;font-weight:500;border:none;cursor:pointer;letter-spacing:0.2px;font-family:'DM Sans',sans-serif}
+.btn-secondary{background:transparent;color:var(--white);padding:12px 24px;border-radius:4px;font-size:14px;font-weight:400;border:0.5px solid rgba(255,255,255,0.25);cursor:pointer;display:flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif}
+.btn-secondary svg{width:14px;height:14px;stroke:var(--white);fill:none;stroke-width:1.5}
+.hero-stats{display:flex;gap:32px;margin-top:40px;padding-top:32px;border-top:0.5px solid rgba(255,255,255,0.1)}
+.stat-num{font-family:'Playfair Display',serif;color:var(--white);font-size:26px;font-weight:600}
+.stat-label{color:#6B5C48;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;margin-top:2px}
+.hero-right{position:relative;display:flex;align-items:flex-end;justify-content:center}
+.hero-bowl{width:340px;height:340px;background:linear-gradient(145deg,#2A1F14,#1A1208);border-radius:50% 50% 0 0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:0.5px solid rgba(232,160,32,0.2);position:relative}
+.hero-bowl::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 40% 30%,rgba(232,160,32,0.08) 0%,transparent 60%)}
+.hero-bowl-text{font-family:'Playfair Display',serif;color:var(--turmeric);font-size:80px;opacity:0.15;position:absolute;bottom:20px;right:20px;font-style:italic}
+.hero-items{position:absolute;top:24px;right:0;display:flex;flex-direction:column;gap:10px}
+.hero-float-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(8px);border:0.5px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;min-width:160px}
+.hero-float-icon{width:32px;height:32px;background:var(--turmeric);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.hero-float-name{color:var(--white);font-size:12px;font-weight:500}
+.hero-float-price{color:var(--turmeric);font-size:11px;margin-top:1px}
+
+/* ─── MARQUEE ─── */
+.marquee-bar{background:var(--turmeric);padding:10px 0;overflow:hidden}
+.marquee-inner{display:flex;gap:40px;white-space:nowrap;animation:marquee 20s linear infinite}
+.marquee-item{font-size:12px;font-weight:500;color:var(--text);letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.marquee-item::after{content:'✦';font-size:8px;opacity:0.5}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── CATEGORIES ─── */
+.section{padding:64px 32px}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px}
+.section-title{font-family:'Playfair Display',serif;font-size:32px;color:var(--text);font-weight:400}
+.section-title span{color:var(--turmeric);font-style:italic}
+.section-sub{color:var(--text3);font-size:13px;margin-top:4px;line-height:1.6}
+.see-all{color:var(--rust);font-size:13px;font-weight:500;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.see-all svg{width:14px;height:14px;stroke:var(--rust);fill:none;stroke-width:2}
+.categories-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat-card{background:var(--white);border-radius:8px;padding:20px 12px;text-align:center;cursor:pointer;border:0.5px solid var(--border);transition:all 0.2s;position:relative;overflow:hidden}
+.cat-card:hover{border-color:var(--turmeric);transform:translateY(-2px)}
+.cat-card.active{background:var(--text);border-color:var(--text)}
+.cat-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--turmeric);transform:scaleX(0);transition:transform 0.2s;transform-origin:left}
+.cat-card:hover::before,.cat-card.active::before{transform:scaleX(1)}
+.cat-emoji{font-size:28px;margin-bottom:8px;display:block}
+.cat-name{font-size:11px;font-weight:500;color:var(--text2);letter-spacing:0.3px}
+.cat-card.active .cat-name{color:var(--cream)}
+.cat-count{font-size:10px;color:var(--text3);margin-top:2px}
+.cat-card.active .cat-count{color:rgba(253,246,236,0.5)}
+
+/* ─── PRODUCT GRID ─── */
+.products-section{padding:0 32px 64px;background:transparent}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product-card{background:var(--white);border-radius:10px;overflow:hidden;border:0.5px solid var(--border);cursor:pointer;transition:all 0.2s;position:relative}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(26,18,8,0.1)}
+.product-img{height:180px;background:var(--cream2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-img-inner{font-size:56px;line-height:1}
+.product-badge{position:absolute;top:10px;left:10px;background:var(--rust);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:3px;letter-spacing:0.5px;text-transform:uppercase}
+.product-badge.new{background:var(--green)}
+.product-wishlist{position:absolute;top:10px;right:10px;width:28px;height:28px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;border:0.5px solid var(--border)}
+.product-wishlist svg{width:13px;height:13px;stroke:var(--text3);fill:none;stroke-width:1.5}
+.product-info{padding:14px 14px 16px}
+.product-cat-tag{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px}
+.product-name{font-family:'Playfair Display',serif;font-size:15px;color:var(--text);font-weight:400;line-height:1.35;margin-bottom:6px}
+.product-weight{font-size:11px;color:var(--text3);margin-bottom:10px}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-size:17px;font-weight:500;color:var(--text)}
+.product-price-old{font-size:12px;color:var(--text3);text-decoration:line-through;margin-left:6px;font-weight:400}
+.add-btn{background:var(--turmeric);color:var(--text);border:none;border-radius:4px;padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:'DM Sans',sans-serif}
+.add-btn svg{width:12px;height:12px;stroke:var(--text);fill:none;stroke-width:2.5}
+.product-rating{display:flex;align-items:center;gap:3px;margin-bottom:8px}
+.stars{color:var(--turmeric);font-size:11px;letter-spacing:1px}
+.rating-count{font-size:10px;color:var(--text3)}
+
+/* ─── FEATURED STRIP ─── */
+.featured-strip{background:var(--rust);padding:48px 32px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.featured-label{font-size:11px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
+.featured-title{font-family:'Playfair Display',serif;font-size:36px;color:var(--white);font-weight:400;line-height:1.2;margin-bottom:12px}
+.featured-desc{color:rgba(255,255,255,0.65);font-size:14px;line-height:1.7;margin-bottom:24px}
+.btn-white{background:var(--white);color:var(--rust);padding:11px 24px;border-radius:4px;font-size:13px;font-weight:500;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.featured-cards{display:flex;gap:12px}
+.f-card{background:rgba(255,255,255,0.1);border:0.5px solid rgba(255,255,255,0.2);border-radius:8px;padding:16px;flex:1;text-align:center}
+.f-card-emoji{font-size:32px;margin-bottom:8px}
+.f-card-name{color:var(--white);font-size:13px;font-weight:500;margin-bottom:2px}
+.f-card-price{color:rgba(255,255,255,0.6);font-size:12px}
+
+/* ─── TRUST BAND ─── */
+.trust-band{background:var(--cream);padding:40px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.trust-item{display:flex;align-items:center;gap:14px}
+.trust-icon{width:44px;height:44px;background:var(--tag-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:0.5px solid var(--border)}
+.trust-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.trust-desc{font-size:11px;color:var(--text3);line-height:1.5}
+
+/* ─── CART DRAWER ─── */
+.cart-drawer{position:fixed;right:0;top:0;height:100%;width:380px;background:var(--white);border-left:0.5px solid var(--border);z-index:200;transform:translateX(100%);transition:transform 0.3s;display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.cart-header{padding:20px 24px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--text)}
+.cart-close{background:none;border:none;cursor:pointer;color:var(--text3);font-size:20px;padding:4px}
+.cart-items{flex:1;overflow-y:auto;padding:20px 24px}
+.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:start;padding:14px 0;border-bottom:0.5px solid var(--border)}
+.cart-item:last-child{border-bottom:none}
+.cart-item-img{width:64px;height:64px;background:var(--cream2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:28px;border:0.5px solid var(--border)}
+.cart-item-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.cart-item-weight{font-size:11px;color:var(--text3);margin-bottom:8px}
+.cart-qty{display:flex;align-items:center;gap:8px}
+.qty-btn{width:24px;height:24px;border:0.5px solid var(--border);background:var(--cream);border-radius:4px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--text);font-family:'DM Sans',sans-serif}
+.qty-num{font-size:13px;font-weight:500;width:20px;text-align:center}
+.cart-item-price{font-size:14px;font-weight:500;color:var(--text);white-space:nowrap}
+.cart-footer{padding:20px 24px;border-top:0.5px solid var(--border)}
+.cart-subtotal{display:flex;justify-content:space-between;margin-bottom:6px}
+.cart-subtotal span{font-size:13px;color:var(--text2)}
+.cart-subtotal strong{font-size:14px;font-weight:500;color:var(--text)}
+.cart-note{background:var(--green-l);border:0.5px solid #A8D5BB;border-radius:4px;padding:8px 12px;font-size:11px;color:var(--green);margin:12px 0;display:flex;gap:6px;align-items:flex-start}
+.cart-checkout-btn{width:100%;background:var(--text);color:var(--white);padding:14px;border:none;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;margin-top:12px;font-family:'DM Sans',sans-serif;letter-spacing:0.2px}
+
+/* ─── CHECKOUT ─── */
+.checkout-page{display:none;position:fixed;inset:0;background:#F0E8D6;z-index:300;overflow-y:auto}
+.checkout-page.visible{display:block}
+.checkout-nav{background:var(--text);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+.checkout-steps{display:flex;align-items:center;gap:8px}
+.step{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.5)}
+.step.active{color:var(--white)}
+.step.done{color:var(--turmeric)}
+.step-num{width:22px;height:22px;border-radius:50%;border:0.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
+.step.active .step-num{background:var(--turmeric);color:var(--text);border-color:var(--turmeric)}
+.step.done .step-num{background:var(--turmeric);color:var(--text);border-color:var(--turmeric)}
+.step-div{width:32px;height:0.5px;background:rgba(255,255,255,0.2);margin:0 4px}
+.checkout-body{display:grid;grid-template-columns:1fr 380px;gap:32px;padding:40px;max-width:1100px;margin:0 auto}
+.checkout-form-section{background:var(--white);border-radius:10px;border:0.5px solid var(--border);padding:28px}
+.form-section-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--text);margin-bottom:20px;padding-bottom:14px;border-bottom:0.5px solid var(--border)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+label{font-size:12px;font-weight:500;color:var(--text2);letter-spacing:0.3px}
+input,select,textarea{font-family:'DM Sans',sans-serif;font-size:13px;border:0.5px solid var(--border);border-radius:4px;padding:10px 12px;color:var(--text);background:var(--cream);outline:none;transition:border 0.2s;width:100%}
+input:focus,select:focus{border-color:var(--turmeric)}
+.payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.pay-opt{border:0.5px solid var(--border);border-radius:6px;padding:12px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--cream)}
+.pay-opt.selected{border-color:var(--turmeric);background:rgba(232,160,32,0.06)}
+.pay-opt-icon{font-size:20px;margin-bottom:4px}
+.pay-opt-name{font-size:11px;font-weight:500;color:var(--text2)}
+.checkout-summary{position:sticky;top:20px}
+.summary-card{background:var(--white);border-radius:10px;border:0.5px solid var(--border);padding:24px;margin-bottom:12px}
+.summary-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--text);margin-bottom:16px}
+.summary-item{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.summary-item-name{font-size:12px;color:var(--text2);max-width:180px}
+.summary-item-price{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap}
+.summary-divider{border:none;border-top:0.5px solid var(--border);margin:14px 0}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:8px}
+.summary-row span{font-size:12px;color:var(--text3)}
+.summary-row strong{font-size:12px;color:var(--text2)}
+.summary-total{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:0.5px solid var(--border)}
+.summary-total span{font-family:'Playfair Display',serif;font-size:18px;color:var(--text)}
+.summary-total strong{font-family:'Playfair Display',serif;font-size:20px;color:var(--text)}
+.promo-row{display:flex;gap:8px;margin-bottom:14px}
+.promo-row input{flex:1}
+.promo-btn{background:var(--text);color:var(--white);border:none;border-radius:4px;padding:10px 16px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.place-order-btn{width:100%;background:var(--turmeric);color:var(--text);padding:15px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.2px}
+
+/* ─── LOGIN MODAL ─── */
+.login-modal{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;background:rgba(26,18,8,0.7);min-height:100vh}
+.login-modal.visible{display:flex}
+.login-box{background:var(--white);border-radius:12px;width:420px;overflow:hidden;position:relative}
+.login-header{background:var(--text);padding:32px;text-align:center}
+.login-logo{font-family:'Playfair Display',serif;color:var(--white);font-size:22px}
+.login-logo span{color:var(--turmeric);font-style:italic}
+.login-tagline{color:rgba(255,255,255,0.5);font-size:12px;margin-top:4px;letter-spacing:0.5px}
+.login-body{padding:28px}
+.login-tabs{display:flex;border:0.5px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:24px}
+.login-tab{flex:1;padding:9px;text-align:center;font-size:13px;cursor:pointer;font-weight:400;color:var(--text3);background:transparent;border:none;font-family:'DM Sans',sans-serif}
+.login-tab.active{background:var(--text);color:var(--white);font-weight:500}
+.login-form-group{margin-bottom:14px}
+.login-form-group label{display:block;font-size:11px;font-weight:500;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px}
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.social-btn{border:0.5px solid var(--border);border-radius:4px;padding:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--text2);cursor:pointer;background:var(--cream);font-family:'DM Sans',sans-serif}
+.login-divider{text-align:center;position:relative;font-size:11px;color:var(--text3);margin:16px 0}
+.login-divider::before{content:'';position:absolute;top:50%;left:0;right:0;height:0.5px;background:var(--border)}
+.login-divider span{background:var(--white);padding:0 10px;position:relative}
+.login-submit{width:100%;background:var(--text);color:var(--white);padding:13px;border:none;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+.close-modal{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.1);border:none;color:rgba(255,255,255,0.6);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+
+/* ─── FOOTER ─── */
+footer{background:var(--text);padding:56px 32px 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand{font-family:'Playfair Display',serif;color:var(--white);font-size:18px;margin-bottom:10px}
+.footer-brand span{color:var(--turmeric);font-style:italic}
+.footer-desc{color:#6B5C48;font-size:13px;line-height:1.7;margin-bottom:20px}
+.footer-contact{font-size:12px;color:#6B5C48;line-height:2}
+.footer-contact a{color:#9B8A72}
+.footer-col-title{font-size:11px;font-weight:600;color:#9B8A72;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links li a{font-size:13px;color:#6B5C48;text-decoration:none}
+.footer-bottom{border-top:0.5px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:11px;color:#4A3D2C}
+.footer-since{font-size:11px;color:var(--turmeric);letter-spacing:0.5px}
+
+/* ─── OVERLAY & TOAST ─── */
+.overlay{position:fixed;inset:0;background:rgba(26,18,8,0.4);z-index:150;display:none}
+.overlay.visible{display:block}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:var(--white);padding:12px 24px;border-radius:6px;font-size:13px;font-weight:500;opacity:0;transition:all 0.3s;z-index:500;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:40px 20px 0}
+  .hero-right{display:none}
+  h1{font-size:36px}
+  .categories-grid{grid-template-columns:repeat(3,1fr)}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .trust-band{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .featured-strip{grid-template-columns:1fr;padding:40px 20px}
+  .checkout-body{grid-template-columns:1fr;padding:20px}
+  nav{padding:0 16px}
+  .nav-links{display:none}
+  .section{padding:40px 20px}
+  .products-section{padding:0 20px 40px}
+}
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8 2 4 6 4 12s4 10 8 10 8-4 8-10S16 2 12 2z"/><path d="M8 12c0-2 1.5-4 4-4s4 2 4 4" fill="none" stroke="#1A1208" stroke-width="1.5"/></svg>
+    </div>
+    <div>
+      <div class="nav-brand">Sharadha <span>Stores</span></div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active">Home</a>
+    <a href="#">Shop</a>
+    <a href="#">Categories</a>
+    <a href="#">About</a>
+  </div>
+  <div class="nav-actions">
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span>Search products…</span>
+    </div>
+    <button class="nav-btn" onclick="openLogin()">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Sign In
+    </button>
+    <button class="nav-btn" style="position:relative" onclick="toggleCart()">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Cart
+      <span class="cart-badge" id="cart-count">3</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><div class="hero-tag-dot"></div><span>Authentic since 1974</span></div>
+    <h1>Homemade<br>goodness, <em>straight<br>to your door</em></h1>
+    <p class="hero-sub">Traditional Tamil recipes passed down through generations — now available online. No preservatives. No shortcuts. Just real, handcrafted flavours from Chennai.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop All Products</button>
+      <button class="btn-secondary">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Our Story
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">1974</div><div class="stat-label">Established</div></div>
+      <div><div class="stat-num">50+</div><div class="stat-label">Products</div></div>
+      <div><div class="stat-num">10k+</div><div class="stat-label">Happy Families</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bowl">
+      <div style="font-size:100px;opacity:0.25">🍱</div>
+      <div class="hero-bowl-text">50</div>
+    </div>
+    <div class="hero-items">
+      <div class="hero-float-card">
+        <div class="hero-float-icon">🥜</div>
+        <div><div class="hero-float-name">Kara Boondhi</div><div class="hero-float-price">₹120 / 250g</div></div>
+      </div>
+      <div class="hero-float-card">
+        <div class="hero-float-icon">🥭</div>
+        <div><div class="hero-float-name">Mango Pickle</div><div class="hero-float-price">₹180 / 500g</div></div>
+      </div>
+      <div class="hero-float-card">
+        <div class="hero-float-icon">🍬</div>
+        <div><div class="hero-float-name">Mysore Pak</div><div class="hero-float-price">₹240 / 400g</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MARQUEE ═══════════ -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span class="marquee-item">Free delivery above ₹800</span>
+    <span class="marquee-item">Handmade with love since 1974</span>
+    <span class="marquee-item">No preservatives</span>
+    <span class="marquee-item">Ships pan-India</span>
+    <span class="marquee-item">Min order ₹500</span>
+    <span class="marquee-item">100% authentic recipes</span>
+    <span class="marquee-item">Free delivery above ₹800</span>
+    <span class="marquee-item">Handmade with love since 1974</span>
+    <span class="marquee-item">No preservatives</span>
+    <span class="marquee-item">Ships pan-India</span>
+    <span class="marquee-item">Min order ₹500</span>
+    <span class="marquee-item">100% authentic recipes</span>
+  </div>
+</div>
+
+<!-- ═══════════ CATEGORIES ═══════════ -->
+<section class="section" style="background:var(--cream)">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Shop by <span>Category</span></div>
+      <div class="section-sub">6 categories of handcrafted Tamil homemade goods</div>
+    </div>
+    <div class="see-all">View all
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card active" onclick="filterCat(this,'all')"><span class="cat-emoji">🏪</span><div class="cat-name">All Items</div><div class="cat-count">50+ products</div></div>
+    <div class="cat-card" onclick="filterCat(this,'sweets')"><span class="cat-emoji">🍬</span><div class="cat-name">Sweets</div><div class="cat-count">12 products</div></div>
+    <div class="cat-card" onclick="filterCat(this,'savories')"><span class="cat-emoji">🥜</span><div class="cat-name">Savories</div><div class="cat-count">18 products</div></div>
+    <div class="cat-card" onclick="filterCat(this,'pickles')"><span class="cat-emoji">🥭</span><div class="cat-name">Pickles</div><div class="cat-count">8 products</div></div>
+    <div class="cat-card" onclick="filterCat(this,'rice')"><span class="cat-emoji">🍚</span><div class="cat-name">Rice Mix & Podi</div><div class="cat-count">10 products</div></div>
+    <div class="cat-card" onclick="filterCat(this,'vadam')"><span class="cat-emoji">🌾</span><div class="cat-name">Vadam & Vattal</div><div class="cat-count">14 products</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ PRODUCT GRID ═══════════ -->
+<section class="products-section" id="products" style="background:var(--cream)">
+  <div class="product-grid" id="product-grid">
+
+    <div class="product-card" data-cat="savories">
+      <div class="product-img"><div class="product-img-inner">🥜</div><div class="product-badge">Bestseller</div><div class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div></div>
+      <div class="product-info"><div class="product-cat-tag">Savories</div><div class="product-name">Kara Boondhi</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(128)</span></div><div class="product-weight">250g pack</div><div class="product-footer"><div><span class="product-price">₹120</span></div><button class="add-btn" onclick="addToCart(this,'Kara Boondhi',120)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</button></div></div>
+    </div>
+
+    <div class="product-card" data-cat="pickles">
+      <div class="product-img" style="background:#FFF0E0"><div class="product-img-inner">🥭</div><div class="product-badge new">New</div><div class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div></div>
+      <div class="product-info"><div class="product-cat-tag">Pickles</div><div class="product-name">Raw Mango Pickle</div><div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(64)</span></div><div class="product-weight">500g jar</div><div class="product-footer"><div><span class="product-price">₹180</span><span class="product-price-old">₹210</span></div><button class="add-btn" onclick="addToCart(this,'Mango Pickle',180)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</button></div></div>
+    </div>
+
+    <div class="product-card" data-cat="sweets">
+      <div class="product-img" style="background:#FDF0E8"><div class="product-img-inner">🍬</div><div class="product-badge">Popular</div><div class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div></div>
+      <div class="product-info"><div class="product-cat-tag">Sweets</div><div class="product-name">Mysore Pak</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(203)</span></div><div class="product-weight">400g box</div><div class="product-footer"><div><span class="product-price">₹240</span></div><button class="add-btn" onclick="addToCart(this,'Mysore Pak',240)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</button></div></div>
+    </div>
+
+    <div class="product-card" data-cat="rice">
+      <div class="product-img" style="background:#EEF5E8"><div class="product-img-inner">🍚</div><div class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div></div>
+      <div class="product-info"><div class="product-cat-tag">Rice Mix</div><div class="product-name">Lemon Rice Mix</div><div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(47)</span></div><div class="product-weight">200g pack</div><div class="product-footer"><div><span class="product-price">₹95</span></div><button class="add-btn" onclick="addToCart(this,'Lemon Rice Mix',95)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</button></div></div>
+    </div>
+
+    <div class="product-card" data-cat="vadam">
+      <div class="product-img" style="background:#F5F0E8"><div class="product-img-inner">🌾</div><div class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div></div>
+      <div class="product-info"><div class="product-cat-tag">Vadam</div><div class="product-name">Rice Vadam (Sun-Dried)</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(89)</span></div><div class="product-weight">300g pack</div><div class="product-footer"><div><span class="product-price">₹130</span><span class="product-price-old">₹150</span></div><button class="add-btn" onclick="addToCart(this,'Rice Vadam',130)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</button></div></div>
+    </div>
+
+    <div class="product-card" data-cat="savories">
+      <div class="product-img" style="background:#FEF0E5"><div class="product-img-inner">🌶️</div><div class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div></div>
+      <div class="product-info"><div class="product-cat-tag">Savories</div><div class="product-name">Murukku (Chakli)</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(156)</span></div><div class="product-weight">400g pack</div><div class="product-footer"><div><span class="product-price">₹160</span></div><button class="add-btn" onclick="addToCart(this,'Murukku',160)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</button></div></div>
+    </div>
+
+    <div class="product-card" data-cat="rice">
+      <div class="product-img" style="background:#F0EEE5"><div class="product-img-inner">🌿</div><div class="product-badge new">New</div><div class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div></div>
+      <div class="product-info"><div class="product-cat-tag">Podi</div><div class="product-name">Idli Milagai Podi</div><div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(211)</span></div><div class="product-weight">200g pack</div><div class="product-footer"><div><span class="product-price">₹85</span></div><button class="add-btn" onclick="addToCart(this,'Milagai Podi',85)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</button></div></div>
+    </div>
+
+    <div class="product-card" data-cat="sweets">
+      <div class="product-img" style="background:#FAF0E0"><div class="product-img-inner">🟤</div><div class="product-wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div></div>
+      <div class="product-info"><div class="product-cat-tag">Sweets</div><div class="product-name">Besan Ladoo</div><div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(72)</span></div><div class="product-weight">300g box</div><div class="product-footer"><div><span class="product-price">₹195</span><span class="product-price-old">₹220</span></div><button class="add-btn" onclick="addToCart(this,'Besan Ladoo',195)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</button></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ FEATURED STRIP ═══════════ -->
+<div class="featured-strip">
+  <div>
+    <div class="featured-label">Festival Favourites</div>
+    <div class="featured-title">Diwali Gift<br>Hampers — Now<br>Available</div>
+    <div class="featured-desc">Curated boxes of our most-loved homemade treats. Perfect for gifting loved ones this festive season.</div>
+    <button class="btn-white">Explore Hampers →</button>
+  </div>
+  <div class="featured-cards">
+    <div class="f-card"><div class="f-card-emoji">🎁</div><div class="f-card-name">Classic Hamper</div><div class="f-card-price">₹850</div></div>
+    <div class="f-card"><div class="f-card-emoji">🌟</div><div class="f-card-name">Premium Box</div><div class="f-card-price">₹1,499</div></div>
+    <div class="f-card"><div class="f-card-emoji">👑</div><div class="f-card-name">Deluxe Hamper</div><div class="f-card-price">₹2,199</div></div>
+  </div>
+</div>
+
+<!-- ═══════════ TRUST BAND ═══════════ -->
+<div class="trust-band">
+  <div class="trust-item"><div class="trust-icon">🏠</div><div><div class="trust-title">100% Homemade</div><div class="trust-desc">Every product made fresh in our own kitchen</div></div></div>
+  <div class="trust-item"><div class="trust-icon">🚚</div><div><div class="trust-title">Pan-India Delivery</div><div class="trust-desc">Ships to all major cities; free above ₹800</div></div></div>
+  <div class="trust-item"><div class="trust-icon">🌿</div><div><div class="trust-title">No Preservatives</div><div class="trust-desc">Clean ingredients, traditional methods</div></div></div>
+  <div class="trust-item"><div class="trust-icon">📅</div><div><div class="trust-title">Trusted since 1974</div><div class="trust-desc">5 decades of authentic Tamil flavours</div></div></div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Sharadha <span>Stores</span></div>
+      <div class="footer-desc">Homemade sweets, savories, pickles, and more — prepared with love in Chennai since 1974. Bringing authentic Tamil flavours to families across India.</div>
+      <div class="footer-contact">
+        📍 253, Alagiri Samy Salai, KK Nagar, Chennai 600078<br>
+        📞 <a href="tel:9884066779">98840 66779</a><br>
+        ✉ <a href="mailto:gvijaydiya@gmail.com">gvijaydiya@gmail.com</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">Sweets</a></li>
+        <li><a href="#">Savories</a></li>
+        <li><a href="#">Pickles</a></li>
+        <li><a href="#">Rice Mix & Podi</a></li>
+        <li><a href="#">Vadam & Vattal</a></li>
+        <li><a href="#">Gift Hampers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+      <div style="margin-top:24px">
+        <div class="footer-col-title">Follow Us</div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <a href="#" style="width:34px;height:34px;background:rgba(255,255,255,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">📘</a>
+          <a href="#" style="width:34px;height:34px;background:rgba(255,255,255,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">📸</a>
+          <a href="#" style="width:34px;height:34px;background:rgba(255,255,255,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">📱</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Sharadha Stores Online. All rights reserved.</div>
+    <div class="footer-since">Est. 1974 · Chennai, Tamil Nadu</div>
+  </div>
+</footer>
+
+<!-- ═══════════ CART DRAWER ═══════════ -->
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <div class="cart-title">Your Cart <span style="font-size:14px;color:var(--text3);font-family:'DM Sans',sans-serif" id="cart-header-count">(3 items)</span></div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-item">
+      <div class="cart-item-img">🥜</div>
+      <div>
+        <div class="cart-item-name">Kara Boondhi</div>
+        <div class="cart-item-weight">250g</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="updateQty(this,-1)">−</button>
+          <span class="qty-num">2</span>
+          <button class="qty-btn" onclick="updateQty(this,1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">₹240</div>
+    </div>
+    <div class="cart-item">
+      <div class="cart-item-img">🥭</div>
+      <div>
+        <div class="cart-item-name">Raw Mango Pickle</div>
+        <div class="cart-item-weight">500g</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="updateQty(this,-1)">−</button>
+          <span class="qty-num">1</span>
+          <button class="qty-btn" onclick="updateQty(this,1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">₹180</div>
+    </div>
+    <div class="cart-item">
+      <div class="cart-item-img">🍬</div>
+      <div>
+        <div class="cart-item-name">Mysore Pak</div>
+        <div class="cart-item-weight">400g</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="updateQty(this,-1)">−</button>
+          <span class="qty-num">1</span>
+          <button class="qty-btn" onclick="updateQty(this,1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">₹240</div>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-note">✓ You qualify for free delivery on this order!</div>
+    <div class="cart-subtotal"><span>Subtotal</span><strong>₹660</strong></div>
+    <div class="cart-subtotal"><span>Delivery</span><strong style="color:var(--green)">Free</strong></div>
+    <div class="cart-subtotal" style="border-top:0.5px solid var(--border);padding-top:10px;margin-top:6px">
+      <span style="font-weight:500;font-size:14px;color:var(--text)">Total</span>
+      <strong style="font-size:16px">₹660</strong>
+    </div>
+    <button class="cart-checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- ═══════════ CHECKOUT PAGE ═══════════ -->
+<div class="checkout-page" id="checkout-page">
+  <div class="checkout-nav">
+    <div class="nav-logo">
+      <div class="nav-logo-icon" style="width:32px;height:32px">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#1A1208"><path d="M12 2C8 2 4 6 4 12s4 10 8 10 8-4 8-10S16 2 12 2z"/></svg>
+      </div>
+      <div class="nav-brand" style="font-family:'Playfair Display',serif">Sharadha <span style="color:var(--turmeric);font-style:italic">Stores</span></div>
+    </div>
+    <div class="checkout-steps">
+      <div class="step done"><div class="step-num">✓</div><span>Cart</span></div>
+      <div class="step-div"></div>
+      <div class="step active"><div class="step-num">2</div><span>Delivery</span></div>
+      <div class="step-div"></div>
+      <div class="step"><div class="step-num">3</div><span>Payment</span></div>
+      <div class="step-div"></div>
+      <div class="step"><div class="step-num">4</div><span>Confirm</span></div>
+    </div>
+    <button onclick="closeCheckout()" style="background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.6);padding:7px 16px;border-radius:4px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif">← Back to Shop</button>
+  </div>
+  <div class="checkout-body">
+    <div>
+      <div class="checkout-form-section" style="margin-bottom:16px">
+        <div class="form-section-title">Delivery Address</div>
+        <div class="form-grid">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Ananya"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Krishnamurthy"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="ananya@example.com"></div>
+          <div class="form-group full"><label>Address Line 1</label><input type="text" placeholder="Flat / House No., Building Name"></div>
+          <div class="form-group full"><label>Address Line 2</label><input type="text" placeholder="Street, Area, Locality"></div>
+          <div class="form-group"><label>City</label><input type="text" placeholder="Chennai"></div>
+          <div class="form-group"><label>State</label>
+            <select>
+              <option>Tamil Nadu</option>
+              <option>Karnataka</option>
+              <option>Kerala</option>
+              <option>Telangana</option>
+              <option>Maharashtra</option>
+              <option>Andhra Pradesh</option>
+              <option>Delhi</option>
+              <option>Gujarat</option>
+            </select>
+          </div>
+          <div class="form-group"><label>PIN Code</label><input type="text" placeholder="600078"></div>
+          <div class="form-group"><label>Delivery Instructions</label><input type="text" placeholder="Leave at door, call on arrival…"></div>
+        </div>
+      </div>
+      <div class="checkout-form-section">
+        <div class="form-section-title">Payment Method</div>
+        <div class="payment-methods">
+          <div class="pay-opt selected" onclick="selectPay(this)"><div class="pay-opt-icon">💳</div><div class="pay-opt-name">Card</div></div>
+          <div class="pay-opt" onclick="selectPay(this)"><div class="pay-opt-icon">📱</div><div class="pay-opt-name">UPI</div></div>
+          <div class="pay-opt" onclick="selectPay(this)"><div class="pay-opt-icon">🏦</div><div class="pay-opt-name">Net Banking</div></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Card Number</label><input type="text" placeholder="1234  5678  9012  3456"></div>
+          <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM / YY"></div>
+          <div class="form-group"><label>CVV</label><input type="text" placeholder="•••"></div>
+          <div class="form-group full"><label>Name on Card</label><input type="text" placeholder="ANANYA KRISHNAMURTHY"></div>
+        </div>
+      </div>
+    </div>
+    <div class="checkout-summary">
+      <div class="summary-card">
+        <div class="summary-title">Order Summary</div>
+        <div class="summary-item"><span class="summary-item-name">Kara Boondhi × 2</span><span class="summary-item-price">₹240</span></div>
+        <div class="summary-item"><span class="summary-item-name">Raw Mango Pickle × 1</span><span class="summary-item-price">₹180</span></div>
+        <div class="summary-item"><span class="summary-item-name">Mysore Pak × 1</span><span class="summary-item-price">₹240</span></div>
+        <hr class="summary-divider">
+        <div class="promo-row">
+          <input type="text" placeholder="Promo / Gift Code">
+          <button class="promo-btn">Apply</button>
+        </div>
+        <div class="summary-row"><span>Subtotal</span><strong>₹660</strong></div>
+        <div class="summary-row"><span>Delivery</span><strong style="color:var(--green)">Free</strong></div>
+        <div class="summary-row"><span>Promo discount</span><strong>—</strong></div>
+        <div class="summary-total"><span>Total</span><strong>₹660</strong></div>
+      </div>
+      <button class="place-order-btn" onclick="showToast('🎉 Order placed! You\'ll receive a confirmation SMS shortly.')">Place Order — ₹660</button>
+      <div style="text-align:center;margin-top:10px;font-size:11px;color:var(--text3)">🔒 Secured by SSL · Your data is safe</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ LOGIN MODAL ═══════════ -->
+<div class="login-modal" id="login-modal">
+  <div class="login-box">
+    <div class="login-header">
+      <button class="close-modal" onclick="closeLogin()">✕</button>
+      <div class="login-logo">Sharadha <span>Stores</span></div>
+      <div class="login-tagline">Authentic homemade goodness since 1974</div>
+    </div>
+    <div class="login-body">
+      <div class="login-tabs">
+        <button class="login-tab active" onclick="switchTab(this)">Sign In</button>
+        <button class="login-tab" onclick="switchTab(this)">Create Account</button>
+      </div>
+      <div class="social-row">
+        <button class="social-btn">📱 Continue with Google</button>
+        <button class="social-btn">📘 Continue with Facebook</button>
+      </div>
+      <div class="login-divider"><span>or sign in with email</span></div>
+      <div class="login-form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="login-form-group">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin:-6px 0 14px">
+        <a href="#" style="font-size:12px;color:var(--rust)">Forgot password?</a>
+      </div>
+      <button class="login-submit" onclick="closeLogin();showToast('Welcome back! 🙏')">Sign In to Your Account</button>
+      <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--text3)">
+        New customer? <a href="#" style="color:var(--rust)" onclick="event.preventDefault();document.querySelectorAll('.login-tab')[1].click()">Create a free account</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── Cart ── */
+function toggleCart(){
+  document.getElementById('cart-drawer').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('visible');
+}
+function closeCart(){
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('visible');
+}
+
+/* ── Login ── */
+function openLogin(){
+  document.getElementById('login-modal').classList.add('visible');
+}
+function closeLogin(){
+  document.getElementById('login-modal').classList.remove('visible');
+}
+
+/* ── Checkout ── */
+function openCheckout(){
+  closeCart();
+  document.getElementById('checkout-page').classList.add('visible');
+}
+function closeCheckout(){
+  document.getElementById('checkout-page').classList.remove('visible');
+}
+
+/* ── Payment selector ── */
+function selectPay(el){
+  document.querySelectorAll('.pay-opt').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+/* ── Login tab switcher ── */
+function switchTab(el){
+  document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ── Category filter ── */
+function filterCat(el, cat){
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+/* ── Add to cart ── */
+let cartCount = 3;
+function addToCart(btn, name, price){
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  document.getElementById('cart-header-count').textContent = '(' + cartCount + ' items)';
+  btn.textContent = '✓ Added';
+  btn.style.background = 'var(--green)';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" stroke="var(--text)" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add';
+    btn.style.background = 'var(--turmeric)';
+    btn.style.color = 'var(--text)';
+  }, 1500);
+  showToast(name + ' added to cart 🛒');
+}
+
+/* ── Qty controls ── */
+function updateQty(btn, delta){
+  const span = btn.parentElement.querySelector('.qty-num');
+  let q = parseInt(span.textContent) + delta;
+  if(q < 1) q = 1;
+  span.textContent = q;
+}
+
+/* ── Toast ── */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>
